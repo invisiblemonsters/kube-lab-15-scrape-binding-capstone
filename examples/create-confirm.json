@@ -1,0 +1,32 @@
+{
+  "attempts": [
+    {
+      "at": "2026-01-01T12:00:00Z",
+      "binding": {
+        "apiVersion": "observability.example.com/v1alpha1", "kind": "ScrapeBinding",
+        "metadata": {"name": "demo", "namespace": "demo", "uid": "binding-demo", "resourceVersion": "parent-a", "generation": 1},
+        "spec": {"serviceLabels": {"app": "demo-api"}, "servicePort": "metrics"}
+      },
+      "monitor": null,
+      "beforeWrite": null
+    },
+    {
+      "at": "2026-01-01T12:00:02Z",
+      "binding": {
+        "apiVersion": "observability.example.com/v1alpha1", "kind": "ScrapeBinding",
+        "metadata": {"name": "demo", "namespace": "demo", "uid": "binding-demo", "resourceVersion": "parent-a", "generation": 1},
+        "spec": {"serviceLabels": {"app": "demo-api"}, "servicePort": "metrics"}
+      },
+      "monitor": {
+        "apiVersion": "monitoring.coreos.com/v1", "kind": "ServiceMonitor",
+        "metadata": {"name": "demo", "namespace": "demo", "uid": "monitor-demo", "resourceVersion": "child-a", "ownerReferences": [{"apiVersion": "observability.example.com/v1alpha1", "kind": "ScrapeBinding", "name": "demo", "uid": "binding-demo", "controller": true}]},
+        "spec": {"selector": {"matchLabels": {"app": "demo-api"}}, "endpoints": [{"port": "metrics"}]}
+      },
+      "beforeWrite": {
+        "apiVersion": "observability.example.com/v1alpha1", "kind": "ScrapeBinding",
+        "metadata": {"name": "demo", "namespace": "demo", "uid": "binding-demo", "resourceVersion": "parent-a", "generation": 1},
+        "spec": {"serviceLabels": {"app": "demo-api"}, "servicePort": "metrics"}
+      }
+    }
+  ]
+}
